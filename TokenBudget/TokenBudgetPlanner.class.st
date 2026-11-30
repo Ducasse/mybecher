@@ -68,6 +68,14 @@ TokenBudgetPlanner class >> exampleAdviceNow [
 ]
 
 { #category : 'instances' }
+TokenBudgetPlanner class >> floExample [ 
+	"self stefExample"
+	 ^ (TokenBudgetPlanner budget: 100 consumed: 72 burnRate: 5)
+          resetsEvery: #Sunday at: '23:00';
+          adviceAt: Date today asDateAndTime + (Time fromString: '18:10') asDuration
+]
+
+{ #category : 'instances' }
 TokenBudgetPlanner class >> instanceHalfConsumed [
 	"Half of a weekly budget expressed in percent is used, the budget resets every Sunday at 23:00, and one hour of work consumes 5 percent."
 
@@ -94,6 +102,14 @@ TokenBudgetPlanner class >> nextReset: aDayName at: aTime after: aDateAndTime [
 			             offset: aDateAndTime offset.
 		candidate dayOfWeekName = aDayName and: [ candidate > aDateAndTime ] ] whileFalse: [ date := date addDays: 1 ].
 	^ candidate
+]
+
+{ #category : 'instances' }
+TokenBudgetPlanner class >> stefExample [ 
+	"self stefExample"
+	 ^ (TokenBudgetPlanner budget: 100 consumed: 72 burnRate: 5)
+          resetsEvery: #Monday at: '21:00';
+          adviceAt: Date today asDateAndTime + (Time fromString: '18:10') asDuration
 ]
 
 { #category : 'printing' }
