@@ -70,7 +70,7 @@ TokenBudgetPlanner class >> exampleAdviceNow [
 { #category : 'instances' }
 TokenBudgetPlanner class >> floExample [ 
 	"self stefExample"
-	 ^ (TokenBudgetPlanner budget: 100 consumed: 72 burnRate: 5)
+	 ^ (TokenBudgetPlanner budget: 20 consumed: 2 burnRate: 5)
           resetsEvery: #Sunday at: '23:00';
           adviceAt: Date today asDateAndTime + (Time fromString: '18:10') asDuration
 ]
